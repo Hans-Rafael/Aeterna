@@ -1,56 +1,29 @@
-# sv
+# Aeterna
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Tienda online de jabones y velas artesanales (marca Aeterna), hecha como proyecto real para un emprendimiento propio.
 
-## Creating a project
+**Demo:** https://aeterna-kappa-nine.vercel.app/
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Tecnologías
 
-```sh
-# create a new project
-npx sv create my-app
+- SvelteKit 3 y Svelte 5
+- Tailwind CSS 4
+- Supabase (base de datos y backend)
+- Mercado Pago (integración de pagos)
+- Vite, ESLint y Prettier
+- Desplegado en Vercel
+
+## Cómo correrlo en local
+
+```bash
+pnpm install
+pnpm dev
 ```
 
-To recreate this project with the same configuration:
+Para generar la versión de producción: `pnpm build` y `pnpm preview`.
 
-```sh
-# recreate this project
-pnpm dlx sv@1.2.0 create --template minimal --types jsdoc --install pnpm .
-```
+Las claves de Supabase y Mercado Pago van en variables de entorno y no se incluyen en el repositorio.
 
-## Adding features
+## Autor
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Hans Garcia · [Portfolio](https://hans-rafael.github.io) · [LinkedIn](https://www.linkedin.com/in/hans-developer)
