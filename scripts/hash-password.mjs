@@ -8,6 +8,15 @@ if (!password) {
   process.exit(1);
 }
 
+const MIN_LARGO = 12;
+const complejidad = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(password)).length;
+if (password.length < MIN_LARGO || complejidad < 3) {
+  console.error(
+    `Contraseña débil: usá al menos ${MIN_LARGO} caracteres y combiná 3 de estos: minúsculas, mayúsculas, números y símbolos.`
+  );
+  process.exit(1);
+}
+
 const salt = randomBytes(16);
 const hash = scryptSync(password, salt, 64);
 console.log(`scrypt:${salt.toString('base64')}:${hash.toString('base64')}`);

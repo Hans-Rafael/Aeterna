@@ -1,4 +1,5 @@
 import { json } from '@sveltejs/kit';
+import { dev } from '$app/env';
 import { firmaWebhookValida, obtenerPago } from '#lib/server/mercadopago.js';
 import { aplicarPago } from '#lib/server/orders.js';
 
@@ -17,8 +18,12 @@ export async function POST({ request, url }) {
       secret,
     });
     if (!valida) return json({ ok: false, error: 'firma-invalida' }, { status: 401 });
+  } else if (!dev) {
+    // En producción nunca aceptamos avisos sin poder verificar su firma.
+    console.error('[mp] MP_WEBHOOK_SECRET sin configurar: webhook rechazado');
+    return json({ ok: false, error: 'webhook-sin-configurar' }, { status: 503 });
   } else {
-    console.warn('[mp] MP_WEBHOOK_SECRET sin configurar: webhook sin verificar firma');
+    console.warn('[mp] MP_WEBHOOK_SECRET sin configurar: webhook sin verificar firma (solo dev)');
   }
 
   /** @type {any} */

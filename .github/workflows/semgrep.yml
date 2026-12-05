@@ -1,0 +1,33 @@
+# Análisis estático (SAST) del código con reglas gratuitas de Semgrep.
+name: semgrep
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 11 * * 1' # lunes 08:00 en Argentina
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep
+        run: >
+          semgrep scan
+          --config p/javascript
+          --config p/typescript
+          --config p/owasp-top-ten
+          --config p/secrets
+          --metrics off
+          --error
+          --exclude node_modules
+          --exclude .svelte-kit
+          src scripts

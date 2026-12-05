@@ -1,0 +1,26 @@
+# OWASP ZAP baseline: escaneo PASIVO de tu propio sitio. Solo se ejecuta a mano
+# (Actions > zap-baseline > Run workflow). No se dispara solo ni hace ataques activos.
+name: zap-baseline
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'URL de TU sitio a escanear (solo sitios propios)'
+        required: true
+        default: 'https://aeterna-kappa-nine.vercel.app'
+
+permissions:
+  contents: read
+
+jobs:
+  zap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ inputs.target }}
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-informe

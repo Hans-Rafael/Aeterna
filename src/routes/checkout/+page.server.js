@@ -4,6 +4,8 @@ import { errorEmail, errorNombre, errorTelefono } from '#lib/validar.js';
 import { MINUTOS_RESERVA } from '#lib/envio.js';
 import { getActiveProducts } from '#lib/server/catalog.js';
 import { crearPreferencia } from '#lib/server/mercadopago.js';
+import { ipCliente } from '#lib/server/ip.js';
+import { claveSitioTurnstile, verificarTurnstile } from '#lib/server/turnstile.js';
 import {
   SinStockError,
   crearPedido,
@@ -16,10 +18,28 @@ const MAX_QTY = 99;
 /** @param {FormDataEntryValue | null} valor */
 const texto = (valor) => String(valor ?? '').trim();
 
+/** Largo máximo del JSON del carrito (unos 100 productos distintos sobran). */
+const MAX_CARRITO_CHARS = 8000;
+
+export function load() {
+  return { siteKey: claveSitioTurnstile() };
+}
+
 /** @type {import('./$types').Actions} */
 export const actions = {
-  default: async ({ request, url }) => {
+  default: async (event) => {
+    const { request, url } = event;
     const form = await request.formData();
+
+    if (!(await verificarTurnstile(form, ipCliente(event)))) {
+      return fail(400, {
+        error: 'No pudimos verificar que no sos un robot. Probá de nuevo.',
+        nombre: texto(form.get('nombre')),
+        email: texto(form.get('email')),
+        telefono: texto(form.get('telefono')),
+        metodo_pago: texto(form.get('metodo_pago')) === 'alias' ? 'alias' : 'mercadopago',
+      });
+    }
 
     // Solo hay retiro / punto de encuentro en Escobar (se coordina por WhatsApp). No hay envíos.
     const datos = {
@@ -71,7 +91,9 @@ export const actions = {
     /** @type {{ slug: string, qty: number }[]} */
     let pedidoCarrito;
     try {
-      pedidoCarrito = JSON.parse(texto(form.get('carrito')) || '[]');
+      const crudo = texto(form.get('carrito')) || '[]';
+      if (crudo.length > MAX_CARRITO_CHARS) throw new Error('carrito demasiado grande');
+      pedidoCarrito = JSON.parse(crudo);
     } catch {
       return fail(400, { error: 'El carrito no es válido. Probá de nuevo.', ...datos });
     }

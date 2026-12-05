@@ -1,0 +1,24 @@
+# Busca claves, tokens y contraseñas en el código y en todo el historial de Git.
+name: gitleaks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historial completo
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # En cuentas personales no hace falta licencia. Si pasás el repo a una organización,
+          # gitleaks pide GITLEAKS_LICENSE (secreto del repo).

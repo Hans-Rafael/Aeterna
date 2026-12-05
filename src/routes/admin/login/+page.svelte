@@ -1,5 +1,7 @@
 <script>
-  let { form } = $props();
+  import Turnstile from '#lib/components/Turnstile.svelte';
+
+  let { form, data } = $props();
 </script>
 
 <svelte:head>
@@ -30,6 +32,8 @@
         class="field"
       />
     </label>
+
+    <Turnstile siteKey={data.siteKey} />
 
     {#if form?.error}
       <p class="rounded-2xl bg-rosa/30 p-3 text-sm text-cacao">{form.error}</p>

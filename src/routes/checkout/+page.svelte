@@ -5,8 +5,10 @@
   import { normalizarCuit } from '#lib/cuit.js';
   import { LIMITES, errorEmail, errorNombre, errorTelefono } from '#lib/validar.js';
 
-  /** @type {{ form: any }} */
-  let { form } = $props();
+  import Turnstile from '#lib/components/Turnstile.svelte';
+
+  /** @type {{ form: any, data: { siteKey: string | null } }} */
+  let { form, data } = $props();
 
   // El servidor recalcula precios desde la base; acá solo mandamos slug y cantidad.
   let metodo = $state(untrack(() => form?.metodo_pago ?? 'mercadopago'));
@@ -231,6 +233,8 @@
             </label>
           </div>
         {/if}
+
+        <Turnstile siteKey={data.siteKey} />
 
         <button
           type="submit"

@@ -1,0 +1,24 @@
+# Actualizaciones automáticas de dependencias, una vez por semana.
+# Dependabot abre pull requests; nada se fusiona solo.
+version: 2
+updates:
+  - package-ecosystem: npm # también cubre pnpm (pnpm-lock.yaml)
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: America/Argentina/Buenos_Aires
+    open-pull-requests-limit: 5
+    groups:
+      # Agrupa las actualizaciones menores y de parche en un solo PR para no llenarte de avisos.
+      menores-y-parches:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: America/Argentina/Buenos_Aires
