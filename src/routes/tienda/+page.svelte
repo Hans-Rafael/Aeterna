@@ -5,7 +5,7 @@
   import ProductCard from '#lib/components/ProductCard.svelte';
   import Reservas from '#lib/components/Reservas.svelte';
   import { paginate } from '#lib/pagination.js';
-  import { categories, formaLabels, formas } from '#lib/products.js';
+  import { aromas, categories, formaLabels, formas } from '#lib/products.js';
   import { ORDENES, sortProducts } from '#lib/sort.js';
 
   let { data } = $props();
@@ -29,23 +29,28 @@
     categoria ? data.products.filter((p) => p.category === categoria) : data.products
   );
 
-  // Forma: se puede elegir en toda la tienda; si hay categoría, solo sus formas.
+  // Forma: la lista completa; si hay categoría, solo sus formas.
   let formasDisponibles = $derived(
-    (categoria && categoria in formas
-      ? formas[/** @type {keyof typeof formas} */ (categoria)]
-      : [...new Set([...formas.jabon, ...formas.vela])]
-    ).filter((f) => enCategoria.some((p) => p.shape === f))
+    categoria === 'pack'
+      ? []
+      : categoria === 'jabon' || categoria === 'vela'
+        ? formas[categoria]
+        : [...new Set([...formas.jabon, ...formas.vela])]
   );
   let formaPedida = $derived(page.url.searchParams.get('forma') ?? '');
   let forma = $derived(formasDisponibles.includes(formaPedida) ? formaPedida : null);
 
   let enForma = $derived(forma ? enCategoria.filter((p) => p.shape === forma) : enCategoria);
+  // La lista completa (aunque no haya stock cargado) más los aromas escritos a mano en el admin.
   let aromasDisponibles = $derived(
-    categoria !== 'pack'
-      ? [...new Set(enCategoria.map((p) => p.fragrance).filter(Boolean))].sort((a, b) =>
-          a.localeCompare(b, 'es')
-        )
-      : []
+    categoria === 'pack'
+      ? []
+      : [
+          ...new Set([
+            ...(categoria === 'vela' ? aromas.vela : aromas.jabon),
+            ...enCategoria.map((p) => p.fragrance).filter(Boolean),
+          ]),
+        ].sort((a, b) => a.localeCompare(b, 'es'))
   );
   let aromaPedido = $derived(page.url.searchParams.get('aroma') ?? '');
   let aroma = $derived(aromasDisponibles.includes(aromaPedido) ? aromaPedido : null);
@@ -120,7 +125,7 @@
 </svelte:head>
 
 <section class="mx-auto max-w-6xl px-4 pt-8 lg:pt-5">
-  <!-- Filtros: en PC grande se reparten en dos filas (título, categorías y selectores / aromas y contador). -->
+  <!-- Filtros: en PC grande se reparten en dos filas (título y categorías / selectores y contador). -->
   <div
     class="flex flex-col lg:grid lg:grid-cols-[auto_auto_1fr_auto] lg:items-center lg:gap-x-5 lg:gap-y-2"
   >
@@ -145,28 +150,6 @@
       {/each}
     </div>
 
-    {#if aromasDisponibles.length > 1}
-      <div
-        class="mt-2 hidden flex-wrap justify-center gap-2 text-xs sm:flex lg:col-span-3 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:justify-start"
-      >
-        <span class="self-center text-cacao/60">Aroma o función:</span>
-        <a
-          href={urlTienda({ forma, aroma: null })}
-          class="touch-48 rounded-full border px-4 py-1.5 {aroma === null
-            ? 'border-rosa-oscuro text-rosa-oscuro'
-            : 'border-cacao/20 text-cacao/70 hover:border-rosa-oscuro'}">Todos</a
-        >
-        {#each aromasDisponibles as a (a)}
-          <a
-            href={urlTienda({ forma, aroma: a })}
-            class="touch-48 rounded-full border px-4 py-1.5 {aroma === a
-              ? 'border-rosa-oscuro text-rosa-oscuro'
-              : 'border-cacao/20 text-cacao/70 hover:border-rosa-oscuro'}">{a}</a
-          >
-        {/each}
-      </div>
-    {/if}
-
     <div
       class="mt-4 flex flex-col gap-3 text-sm text-cacao/70 sm:flex-row sm:items-center sm:justify-between sm:gap-4 lg:contents"
     >
@@ -185,13 +168,13 @@
         </label>
       </div>
       <div
-        class="order-1 flex flex-col gap-2 sm:order-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-4 lg:order-none lg:col-span-2 lg:col-start-3 lg:row-start-1 lg:flex-nowrap lg:justify-self-end"
+        class="order-1 flex flex-col gap-2 sm:order-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-4 lg:order-none lg:col-span-3 lg:col-start-1 lg:row-start-2 lg:justify-self-start"
       >
         {#if formasDisponibles.length}
           <label class="flex items-center gap-2">
             <span class="w-32 shrink-0 sm:w-auto">Forma</span>
             <select
-              class="min-w-0 flex-1 rounded-full border border-cacao/20 bg-white px-4 py-2 min-h-12 text-cacao sm:min-h-0 focus:outline-2 sm:flex-none focus:outline-rosa-oscuro"
+              class="select-aeterna min-w-0 flex-1 rounded-full border border-cacao/20 bg-white px-4 py-2 min-h-12 text-cacao sm:min-h-0 focus:outline-2 sm:flex-none focus:outline-rosa-oscuro"
               value={forma ?? ''}
               onchange={cambiarForma}
             >
@@ -203,10 +186,10 @@
           </label>
         {/if}
         {#if aromasDisponibles.length > 1}
-          <label class="flex items-center gap-2 sm:hidden">
-            <span class="w-32 shrink-0">Aroma o función</span>
+          <label class="flex items-center gap-2">
+            <span class="w-32 shrink-0 sm:w-auto">Aroma o función</span>
             <select
-              class="min-h-12 min-w-0 flex-1 rounded-full border border-cacao/20 bg-white px-4 py-2 text-cacao focus:outline-2 focus:outline-rosa-oscuro"
+              class="select-aeterna min-h-12 min-w-0 flex-1 rounded-full border border-cacao/20 bg-white px-4 py-2 text-cacao sm:min-h-0 sm:flex-none focus:outline-2 focus:outline-rosa-oscuro"
               value={aroma ?? ''}
               onchange={cambiarAroma}
             >
@@ -220,7 +203,7 @@
         <label class="flex items-center gap-2">
           <span class="w-32 shrink-0 sm:w-auto">Ordenar por</span>
           <select
-            class="min-w-0 flex-1 rounded-full border border-cacao/20 bg-white px-4 py-2 min-h-12 text-cacao sm:min-h-0 focus:outline-2 sm:flex-none focus:outline-rosa-oscuro"
+            class="select-aeterna min-w-0 flex-1 rounded-full border border-cacao/20 bg-white px-4 py-2 min-h-12 text-cacao sm:min-h-0 focus:outline-2 sm:flex-none focus:outline-rosa-oscuro"
             value={orden}
             onchange={cambiarOrden}
           >
@@ -238,7 +221,7 @@
       <ProductCard {product} compacta />
     {:else}
       <p class="col-span-full py-10 text-center text-cacao/60">
-        No hay productos en esta categoría.
+        En estos momentos aún no hay productos.
       </p>
     {/each}
   </div>

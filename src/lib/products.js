@@ -179,8 +179,8 @@ export function getProduct(slug) {
 
 /** Formas disponibles por categoría. */
 export const formas = {
-  jabon: ['gatito', 'perrito', 'rectangular', 'circular', 'masajeador'],
-  vela: ['gatito', 'perrito', 'rectangular', 'cubica'],
+  jabon: ['gatito', 'perrito', 'rectangular', 'circular', 'masajeador', 'pino'],
+  vela: ['gatito', 'perrito', 'rectangular', 'cubica', 'pino'],
 };
 
 /** @type {Record<string, string>} */
@@ -191,6 +191,7 @@ export const formaLabels = {
   circular: 'Circular',
   masajeador: 'Masajeador',
   cubica: 'Cúbica',
+  pino: 'Pino',
 };
 
 /**
@@ -207,10 +208,33 @@ export const aromas = {
     'Limón',
     'Menta',
     'Incienso',
+    'Mate',
+    'Miel',
+    'Oliva',
+    'Soja',
+    'Girasol',
+    'Maní',
+    'Malbec',
     'Blanqueador',
     'Exfoliante',
   ],
-  vela: ['Rosa', 'Lavanda', 'Vainilla', 'Coco', 'Manzana', 'Limón', 'Menta', 'Incienso'],
+  vela: [
+    'Rosa',
+    'Lavanda',
+    'Vainilla',
+    'Coco',
+    'Manzana',
+    'Limón',
+    'Menta',
+    'Incienso',
+    'Mate',
+    'Miel',
+    'Oliva',
+    'Soja',
+    'Girasol',
+    'Maní',
+    'Malbec',
+  ],
 };
 
 /** @param {string} texto */

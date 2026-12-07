@@ -31,3 +31,40 @@
     transform: translate(-50%, -50%);
   }
 }
+
+/*
+ * Lista desplegable con los colores de Aeterna (el resaltado azul del navegador no se puede
+ * cambiar de otra forma). Donde no hay soporte para base-select queda el selector nativo.
+ */
+@supports (appearance: base-select) {
+  .select-aeterna,
+  .select-aeterna::picker(select) {
+    appearance: base-select;
+  }
+  .select-aeterna {
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .select-aeterna::picker(select) {
+    margin-block: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-cacao) 20%, transparent);
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 8px 24px rgb(74 59 53 / 0.12);
+  }
+  .select-aeterna option {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    color: var(--color-cacao);
+  }
+  .select-aeterna option:checked {
+    background: color-mix(in srgb, var(--color-rosa) 30%, white);
+  }
+  .select-aeterna option:hover,
+  .select-aeterna option:focus-visible {
+    background: var(--color-rosa-oscuro);
+    color: white;
+  }
+}

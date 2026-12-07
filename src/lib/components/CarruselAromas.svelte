@@ -23,11 +23,14 @@
       .toLowerCase();
 
   // `aromas.vela` tiene solo aromas (sin funciones como Exfoliante).
-  // Se muestran los que tienen algún producto, con la foto del ingrediente o, si falta, la del producto.
+  // Se muestra cada aroma con la foto del ingrediente (haya o no productos) o,
+  // si falta esa foto, con la de un producto de ese aroma.
   let items = $derived(
     aromas.vela.flatMap((nombre) => {
-      const producto = products.find((p) => p.fragrance === nombre && p.image);
-      return producto ? [{ nombre, foto: fotoIngrediente[archivo(nombre)] ?? producto.image }] : [];
+      const foto =
+        fotoIngrediente[archivo(nombre)] ??
+        products.find((p) => p.fragrance === nombre && p.image)?.image;
+      return foto ? [{ nombre, foto }] : [];
     })
   );
 
