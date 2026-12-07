@@ -1,7 +1,9 @@
 <script>
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
+  import CarruselAromas from '#lib/components/CarruselAromas.svelte';
   import ProductCard from '#lib/components/ProductCard.svelte';
+  import Reservas from '#lib/components/Reservas.svelte';
   import { paginate } from '#lib/pagination.js';
   import { categories, formaLabels, formas } from '#lib/products.js';
   import { ORDENES, sortProducts } from '#lib/sort.js';
@@ -39,8 +41,10 @@
 
   let enForma = $derived(forma ? enCategoria.filter((p) => p.shape === forma) : enCategoria);
   let aromasDisponibles = $derived(
-    categoria === 'jabon' || categoria === 'vela'
-      ? [...new Set(enCategoria.map((p) => p.fragrance))].sort((a, b) => a.localeCompare(b, 'es'))
+    categoria !== 'pack'
+      ? [...new Set(enCategoria.map((p) => p.fragrance).filter(Boolean))].sort((a, b) =>
+          a.localeCompare(b, 'es')
+        )
       : []
   );
   let aromaPedido = $derived(page.url.searchParams.get('aroma') ?? '');
@@ -277,3 +281,7 @@
     <div class="pb-6"></div>
   {/if}
 </section>
+
+<Reservas />
+
+<CarruselAromas products={data.products} />

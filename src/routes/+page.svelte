@@ -1,4 +1,6 @@
 <script>
+  import CarruselAromas from '#lib/components/CarruselAromas.svelte';
+  import Reservas from '#lib/components/Reservas.svelte';
   import ProductCard from '#lib/components/ProductCard.svelte';
 
   let { data } = $props();
@@ -112,3 +114,7 @@
     Cada pieza se hace a mano, en pequeños lotes, con ingredientes que cuidan tu piel y tu espacio.
   </p>
 </section>
+
+<Reservas />
+
+<CarruselAromas products={data.products} />
