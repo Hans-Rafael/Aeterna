@@ -43,7 +43,7 @@
 {#if items.length}
   <section class="mt-10" aria-labelledby="titulo-aromas">
     <h2 id="titulo-aromas" class="text-center text-xs tracking-[0.4em] text-rosa-oscuro uppercase">
-      Nuestros Aromas
+      Nuestros Aromas y Bases
     </h2>
     <div class="ventana mt-5 overflow-hidden py-2">
       <div class="cinta flex w-max">

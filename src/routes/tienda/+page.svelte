@@ -187,7 +187,7 @@
         {/if}
         {#if aromasDisponibles.length > 1}
           <label class="flex items-center gap-2">
-            <span class="w-32 shrink-0 sm:w-auto">Aroma o función</span>
+            <span class="w-32 shrink-0 sm:w-auto">Variedad</span>
             <select
               class="select-aeterna min-h-12 min-w-0 flex-1 rounded-full border border-cacao/20 bg-white px-4 py-2 text-cacao sm:min-h-0 sm:flex-none focus:outline-2 focus:outline-rosa-oscuro"
               value={aroma ?? ''}
