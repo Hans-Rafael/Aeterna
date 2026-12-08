@@ -72,7 +72,7 @@
         <input name="name" required value={p.name} class="field" />
       </label>
       <label class="block text-sm">
-        <span class="text-cacao/70">Aroma o función</span>
+        <span class="text-cacao/70">Variedad</span>
         <input name="fragrance" required value={p.fragrance} class="field" list="aromas" />
         <datalist id="aromas">
           {#each aromas[categoria] as a (a)}

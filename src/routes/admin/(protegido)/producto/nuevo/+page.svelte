@@ -52,7 +52,7 @@
         </select>
       </label>
       <label class="block text-sm">
-        <span class="text-cacao/70">Aroma o función</span>
+        <span class="text-cacao/70">Variedad</span>
         <input name="fragrance" required class="field" list="aromas" />
         <datalist id="aromas">
           {#each aromas[categoria] as a (a)}

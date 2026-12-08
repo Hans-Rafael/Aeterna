@@ -36,7 +36,7 @@
     { col: 'name', titulo: 'Producto' },
     { col: 'category', titulo: 'Categoría' },
     { col: 'shape', titulo: 'Forma' },
-    { col: 'fragrance', titulo: 'Aroma' },
+    { col: 'fragrance', titulo: 'Variedad' },
     { col: 'price', titulo: 'Precio' },
     { col: 'stock', titulo: 'Stock' },
   ];

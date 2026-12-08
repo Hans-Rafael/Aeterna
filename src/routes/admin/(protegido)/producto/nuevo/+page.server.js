@@ -20,7 +20,7 @@ export const actions = {
     const price = Number.parseInt(String(form.get('price') ?? ''), 10);
     const stock = Number.parseInt(String(form.get('stock') ?? '0'), 10);
 
-    if (!name || !fragrance) return fail(400, { error: 'Nombre y aroma son obligatorios.' });
+    if (!name || !fragrance) return fail(400, { error: 'Nombre y variedad son obligatorios.' });
     if (!['jabon', 'vela'].includes(category)) return fail(400, { error: 'Categoría inválida.' });
     const formasValidas = /** @type {string[]} */ (
       formas[/** @type {keyof typeof formas} */ (category)]
