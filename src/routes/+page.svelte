@@ -25,7 +25,7 @@
 <!-- Hero -->
 <section class="relative isolate overflow-hidden">
   <img
-    src="/img/hero.png"
+    src="/img/hero.webp"
     alt=""
     class="absolute inset-0 -z-10 h-full w-full object-cover opacity-90"
   />
