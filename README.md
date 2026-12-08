@@ -2,7 +2,7 @@
 
 Tienda online de jabones y velas artesanales (marca Aeterna), hecha como proyecto real para un emprendimiento propio.
 
-**Demo:** https://aeterna-kappa-nine.vercel.app/
+**Sitio:** https://aromasaeterna.com.ar/
 
 ## Tecnologías
 

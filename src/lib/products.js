@@ -315,3 +315,28 @@ export function parseBeneficios(texto) {
     .map((linea) => linea.trim())
     .filter(Boolean);
 }
+
+/**
+ * Curiosidades de cada aroma para el "¿Sabías que…?" de la tienda. Hablan de sensaciones y
+ * asociaciones, no de efectos garantizados ni de propiedades para la piel.
+ * ⚠️ Textos de borrador: revisalos y ajustalos a gusto.
+ * @type {Record<string, string>}
+ */
+export const curiosidadesAroma = {
+  Rosa: 'El aroma a rosa es floral y delicado, un clásico para regalarte un momento.',
+  Lavanda:
+    'La lavanda se asocia con la calma, por eso muchas personas la eligen para cerrar el día.',
+  Vainilla: 'La vainilla es cálida y dulce, ideal para crear un ambiente acogedor.',
+  Coco: 'El aroma a coco recuerda al verano y a las vacaciones.',
+  Manzana: 'La manzana tiene un aroma frutal y fresco que alegra los ambientes.',
+  Limón: 'El limón es fresco y cítrico: muchas personas lo eligen para activarse y enfocarse.',
+  Menta: 'La menta da una sensación de frescura que acompaña muy bien las mañanas.',
+  Incienso: 'El incienso se usa desde la antigüedad para acompañar momentos de pausa y meditación.',
+  Mate: 'El aroma a mate evoca rondas, charlas y momentos compartidos.',
+  Miel: 'La miel tiene un aroma dulce y envolvente que transmite calidez.',
+  Oliva: 'El olivo es desde hace siglos un símbolo de paz.',
+  Soja: 'La soja es una legumbre originaria de Asia, cultivada desde hace miles de años.',
+  Girasol: 'Los girasoles jóvenes siguen al sol, por eso se asocian con la alegría y la energía.',
+  Maní: 'El maní es originario de Sudamérica y tiene un aroma tostado que recuerda a lo casero.',
+  Malbec: 'El Malbec nació en Francia, pero se convirtió en la uva emblema de Argentina.',
+};

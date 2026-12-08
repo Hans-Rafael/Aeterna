@@ -5,7 +5,7 @@
   import ProductCard from '#lib/components/ProductCard.svelte';
   import Reservas from '#lib/components/Reservas.svelte';
   import { paginate } from '#lib/pagination.js';
-  import { aromas, categories, formaLabels, formas } from '#lib/products.js';
+  import { aromas, categories, curiosidadesAroma, formaLabels, formas } from '#lib/products.js';
   import { ORDENES, sortProducts } from '#lib/sort.js';
 
   let { data } = $props();
@@ -215,6 +215,13 @@
       </div>
     </div>
   </div>
+
+  {#if aroma && curiosidadesAroma[aroma]}
+    <aside class="mt-4 rounded-2xl bg-vainilla/25 px-5 py-3 text-center">
+      <p class="text-xs tracking-[0.4em] text-rosa-oscuro uppercase">¿Sabías que…?</p>
+      <p class="mt-1 font-serif text-cacao/85 italic">{curiosidadesAroma[aroma]}</p>
+    </aside>
+  {/if}
 
   <div class="mt-4 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
     {#each pag.items as product (product.slug)}
