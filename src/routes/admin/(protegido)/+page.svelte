@@ -87,6 +87,9 @@
         href="/admin/pedidos"
         class="rounded-full border border-cacao/20 px-4 py-2 hover:border-rosa-oscuro">Pedidos</a
       >
+      <a href="/admin/stock" class="rounded-full bg-cacao px-4 py-2 text-crema hover:bg-rosa-oscuro"
+        >Editar stock</a
+      >
       <a
         href="/admin/ajustes"
         class="rounded-full border border-cacao/20 px-4 py-2 hover:border-rosa-oscuro">Ajustes</a
@@ -115,7 +118,10 @@
 
   {#if enAlerta.length > 0}
     <div class="mt-6 rounded-2xl bg-rosa/30 p-4 text-sm text-cacao">
-      <p class="font-medium">Stock para reponer ({enAlerta.length})</p>
+      <p class="font-medium">
+        Stock para reponer ({enAlerta.length}) ·
+        <a href="/admin/stock" class="underline underline-offset-4">Editar stock</a>
+      </p>
       <ResumenOrden
         columnas={columnasReponer}
         orden={ordenReponer}

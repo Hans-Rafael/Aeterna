@@ -189,3 +189,11 @@ export async function aplicarFotosExtra(form, product, cambios) {
   }
   return null;
 }
+
+/**
+ * Actualiza el stock de varios productos a la vez.
+ * @param {{ id: string, stock: number }[]} cambios
+ */
+export async function actualizarStocks(cambios) {
+  await Promise.all(cambios.map((c) => updateProduct(c.id, { stock: c.stock })));
+}
