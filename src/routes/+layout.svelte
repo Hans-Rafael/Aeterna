@@ -1,5 +1,4 @@
 <script>
-  import favicon from '#lib/assets/favicon.svg';
   import { cart } from '#lib/cart.svelte.js';
   import Header from '#lib/components/Header.svelte';
   import Footer from '#lib/components/Footer.svelte';
@@ -21,7 +20,8 @@
     name="description"
     content="Jabones y velas artesanales hechos a mano, con amor. Comprá online con Mercado Pago."
   />
-  <link rel="icon" href={favicon} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </svelte:head>
 
 <Header />
